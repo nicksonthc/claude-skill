@@ -26,7 +26,7 @@ directory.
    skill-writing rules (frontmatter, descriptions as context pointers,
    progressive disclosure).
 
-3. **Check the repo's existing skills** (`skills/*/SKILL.md` one-line scan).
+3. **Check the repo's existing skills** (`skills/*/*/SKILL.md` one-line scan, plus the pinned `skills/agent-pipeline`).
    If the feature overlaps one, extend that skill instead of duplicating; if
    it composes with siblings, cross-reference them by name the way the R3F
    suite does (`guided-placement` ↔ `r3f-hero-camera` ↔
@@ -45,7 +45,8 @@ directory.
    - Note the stack + versions the code was proven on (e.g. "R3F 8, drei 9,
      three 0.169").
 
-5. **Author** `skills/<name>/` in the skill repo, following the house style:
+5. **Author** `skills/<category>/<name>/` in the skill repo (an existing
+   category from the README; a new one only when none fits), following the house style:
    - `SKILL.md` — frontmatter (`name` matching the directory, `description`
      front-loading trigger phrases the user would actually say), then:
      overview of the moving parts, a workflow checklist, core principles,
@@ -55,8 +56,8 @@ directory.
    - Kebab-case name describing the capability, not the source project.
 
 6. **Wire it in:**
-   - README table row (one line, what it does).
-   - `ln -sfn "$REPO/skills/<name>" ~/.claude/skills/<name>`
+   - README table row in its category's table (one line, what it does).
+   - `"$REPO/link.sh" <name>` (links it flat into `~/.claude/skills`)
    - Commit in the skill repo (conventional message; do NOT push unless
      asked — pushing publishes).
 
