@@ -89,8 +89,7 @@ engineer's deck or sheet and borrows from all of them — GLBs through
 `village-builder-game` sits on top of the 3D set for games: it owns structures,
 ground, sound and the economy, and hands placement to `guided-placement`, the
 build to `reversible-build-reveal`, the HUD to `glass-over-webgl` and the done
-gate to `scene-self-test`. Those three new skills don't have their pasar malam
-GIF yet.
+gate to `scene-self-test`.
 
 ### 3D skills at a pasar malam
 
@@ -101,7 +100,8 @@ Malaysian night market. Click through for the full GIF and details.
 |---|---|---|
 | [![process-sim-3d](skills/3d/process-sim-3d/assets/process-sim-3d.gif)](skills/3d/process-sim-3d/)<br>`process-sim-3d` — robot ayam goreng van | [![threejs-glb-viewer](skills/3d/threejs-glb-viewer/assets/threejs-glb-viewer.gif)](skills/3d/threejs-glb-viewer/)<br>`threejs-glb-viewer` — kuey teow stall turntable | [![image-to-3d-blender](skills/3d/image-to-3d-blender/assets/image-to-3d-blender.gif)](skills/3d/image-to-3d-blender/)<br>`image-to-3d-blender` — biscuit stall from a picture |
 | [![threejs-realism](skills/3d/threejs-realism/assets/threejs-realism.gif)](skills/3d/threejs-realism/)<br>`threejs-realism` — kopi & teh tarik van at night | [![interactive-3d-object](skills/3d/interactive-3d-object/assets/interactive-3d-object.gif)](skills/3d/interactive-3d-object/)<br>`interactive-3d-object` — select the ayam goreng van | [![guided-placement](skills/3d/guided-placement/assets/guided-placement.gif)](skills/3d/guided-placement/)<br>`guided-placement` — place a new canopy stall |
-| [![r3f-hero-camera](skills/3d/r3f-hero-camera/assets/r3f-hero-camera.gif)](skills/3d/r3f-hero-camera/)<br>`r3f-hero-camera` — shots over the stall row | [![r3f-scene-world](skills/3d/r3f-scene-world/assets/r3f-scene-world.gif)](skills/3d/r3f-scene-world/)<br>`r3f-scene-world` — walk the whole street | |
+| [![r3f-hero-camera](skills/3d/r3f-hero-camera/assets/r3f-hero-camera.gif)](skills/3d/r3f-hero-camera/)<br>`r3f-hero-camera` — shots over the stall row | [![r3f-scene-world](skills/3d/r3f-scene-world/assets/r3f-scene-world.gif)](skills/3d/r3f-scene-world/)<br>`r3f-scene-world` — walk the whole street | [![reversible-build-reveal](skills/3d/reversible-build-reveal/assets/reversible-build-reveal.gif)](skills/3d/reversible-build-reveal/)<br>`reversible-build-reveal` — a canopy stall builds, then rewinds |
+| [![glass-over-webgl](skills/3d/glass-over-webgl/assets/glass-over-webgl.gif)](skills/3d/glass-over-webgl/)<br>`glass-over-webgl` — glass inspector on the satay stall | [![scene-self-test](skills/3d/scene-self-test/assets/scene-self-test.gif)](skills/3d/scene-self-test/)<br>`scene-self-test` — the market passes its self-test | |
 
 The shop-floor app skills compose the same way: `console-app-shell` hosts the
 rest — the `system-status-popover` dot in its status row, the

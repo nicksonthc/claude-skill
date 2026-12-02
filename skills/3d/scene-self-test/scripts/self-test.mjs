@@ -4,7 +4,7 @@
 // view, and writes self-test.json. Exit code 0 only when every step passes.
 //
 //   node self-test.mjs <url> <views.json> [--out dir] [--values values.json]
-//                      [--questions questions.json] [--fps] [--headed]
+//                      [--questions questions.json] [--fps] [--headed] [--bootstrap]
 //
 // Needs playwright-core (resolved from the current project first, then next to this script)
 // and a Chromium: $CHROME_PATH, else the newest one Playwright has cached. No image library:
@@ -24,13 +24,13 @@ const flags = {}
 const pos = []
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
-  if (a === '--fps' || a === '--headed') flags[a.slice(2)] = true
+  if (a === '--fps' || a === '--headed' || a === '--bootstrap') flags[a.slice(2)] = true
   else if (a.startsWith('--')) flags[a.slice(2)] = argv[++i]
   else pos.push(a)
 }
 const [url, viewsPath] = pos
 if (!url || !viewsPath) {
-  console.error('usage: node self-test.mjs <url> <views.json> [--out dir] [--values f] [--questions f] [--fps] [--headed]')
+  console.error('usage: node self-test.mjs <url> <views.json> [--out dir] [--values f] [--questions f] [--fps] [--headed] [--bootstrap]')
   process.exit(2)
 }
 const cfg = JSON.parse(fs.readFileSync(viewsPath, 'utf8'))
@@ -368,7 +368,10 @@ const STEPS = {
     if (!arrived.ok) bad.push(arrived.detail)
     if (r.blank) bad.push(`blank (luma spread ${r.sd.toFixed(1)}): nothing was drawn`)
     if (ref && r.score < need) bad.push(`${r.score.toFixed(0)}% like ${v.reference}, needs ${need}%`)
-    const like = ref ? `${r.score.toFixed(0)}% like ${v.reference} (layout ${(r.layout * 100).toFixed(0)}, detail ${(r.detail * 100).toFixed(0)})` : 'no reference: likeness not scored'
+    // no reference is unmeasured, so it fails — except in the --bootstrap run, which only takes the stills
+    // that become the references (look at each one before copying it to refs/)
+    if (!ref && !flags.bootstrap) bad.push('no reference: not compared, so it can\'t pass (take the first ones with --bootstrap)')
+    const like = ref ? `${r.score.toFixed(0)}% like ${v.reference} (layout ${(r.layout * 100).toFixed(0)}, detail ${(r.detail * 100).toFixed(0)})` : 'no reference (--bootstrap): likeness not scored'
     add('still', v.id, bad.length === 0, bad.length ? bad.join('; ') : `not blank; ${like}`, { shot: file, ...(ref && { likeness: +r.score.toFixed(1) }) })
   },
 }

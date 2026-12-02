@@ -23,6 +23,6 @@ A cinematic camera rig for React Three Fiber on drei CameraControls: a reusable 
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@r3f-hero-camera        # or symlink skills/r3f-hero-camera into ~/.claude/skills
+npx skills add nicksonthc/claude-skill@r3f-hero-camera        # or, in a clone of this repo: ./link.sh r3f-hero-camera
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/r3f-hero-camera`.

@@ -58,7 +58,8 @@ phone layout. Run the views at phone sizes with this runner as a second views fi
    `ready` passes and no step says "not measured".
 3. **Hold what moves** (`hold`, or `init` for clocks that start before hydration). Done when
    two runs back to back score each view ≥ 95 against the other's stills.
-4. **Set references.** Take the first all-green run's stills, look at every one (hand the
+4. **Set references.** Run once with `--bootstrap` (the only run where a still without a
+   reference can pass), take its stills, look at every one (hand the
    look to `threejs-realism` if it's in question), then copy the accepted ones to `refs/`.
    Calibrate `likeness` per §8. A reference nobody has looked at bakes in whatever is wrong.
 5. **Write the values sheet and questions** (§6–7). Done when every number that shapes play

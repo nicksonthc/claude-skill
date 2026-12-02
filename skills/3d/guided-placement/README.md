@@ -22,6 +22,6 @@ Multi-stage drag-to-place choreography for React Three Fiber: click → glow + a
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@guided-placement        # or symlink skills/guided-placement into ~/.claude/skills
+npx skills add nicksonthc/claude-skill@guided-placement        # or, in a clone of this repo: ./link.sh guided-placement
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/guided-placement`.

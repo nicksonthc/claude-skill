@@ -24,6 +24,6 @@ Takes a Blender scene or GLB (buildings, warehouses, factories, rooms, props) to
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@threejs-realism        # or symlink skills/threejs-realism into ~/.claude/skills
+npx skills add nicksonthc/claude-skill@threejs-realism        # or, in a clone of this repo: ./link.sh threejs-realism
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/threejs-realism`.

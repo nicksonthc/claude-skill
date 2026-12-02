@@ -23,6 +23,6 @@ Builds and maintains a large hand-authored React Three Fiber world: one deformab
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@r3f-scene-world        # or symlink skills/r3f-scene-world into ~/.claude/skills
+npx skills add nicksonthc/claude-skill@r3f-scene-world        # or, in a clone of this repo: ./link.sh r3f-scene-world
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/r3f-scene-world`.

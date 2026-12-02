@@ -24,6 +24,6 @@ Shows a Blender-exported GLB honestly on a web page: a zero-dependency GLB repor
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@threejs-glb-viewer        # or symlink skills/threejs-glb-viewer into ~/.claude/skills
+npx skills add nicksonthc/claude-skill@threejs-glb-viewer        # or, in a clone of this repo: ./link.sh threejs-glb-viewer
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/threejs-glb-viewer`.
