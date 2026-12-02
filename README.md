@@ -17,6 +17,10 @@ skill here immediately changes the skill Claude Code loads.
 | [`threejs-glb-viewer`](skills/3d/threejs-glb-viewer/) | Show a Blender GLB on a web page: zero-dependency GLB report (box, triangles, draw calls, required decoders), a self-contained single-file viewer (GLTFLoader + DRACO/KTX2/Meshopt, OrbitControls, EffectComposer) that frames itself from the model's measured box, manifest gallery mode, and the colour-management + export gate that catches a bad export. |
 | [`process-sim-3d`](skills/3d/process-sim-3d/) | Deck / Excel / prompt → a 3D process walkthrough or timing-accurate simulation of a machine, cell or line: one reviewed spec drives layout, panels, config, views and analysis (compare setups, sweep, sizing, fill-up + sensitivity); standalone single-file HTML or React + three.js templates that build and pass Playwright checks; parametric equipment components; STEP → GLB. |
 | [`image-to-3d-blender`](skills/3d/image-to-3d-blender/) | Reference image → GLB with headless Blender: silhouette extrusion for flat/transparent images, or reference-guided procedural studies (buildings, boats, trees, figures) via a shared `studio.py` helper library, with transparent preview, .blend and manifest entry. |
+| [`threejs-realism`](skills/3d/threejs-realism/) | Make a Blender scene or GLB read as photoreal in three.js (scale, bevels, PBR sets, baked light, HDRI, AgX, GTAO) and critique it in a screenshot loop. |
+| [`reversible-build-reveal`](skills/3d/reversible-build-reveal/) | Build animation from one 0…1 clock that seeks, runs backwards and lands exactly on the finished model: clip-plane rise, per-instance shader wave, drawRange reveal for merged meshes, laying order, scaffolding, upgrades, sounds on forward marker crossings. |
+| [`glass-over-webgl`](skills/3d/glass-over-webgl/) | Glass HTML over a live 3D canvas: tokens legible with blur off, three hostile backgrounds × noon/dusk, an anchored bubble that projects, clamps and flips, pointer pass-through, one Escape stack, a contrast check. |
+| [`scene-self-test`](skills/3d/scene-self-test/) | A 3D scene isn't done until its self-test passes: a dev-only hook contract and a Playwright runner that measures ready, pinch (zoom stays 1), act, HUD, perf and stills (blank / likeness) per view into `self-test.json`, with a sourced values sheet and open questions. |
 
 ### App UI — `skills/app-ui/`
 
@@ -53,6 +57,12 @@ skill here immediately changes the skill Claude Code loads.
 | [`review-pr`](skills/workflow/review-pr/) | Review a PR on two axes (Standards, Spec) and post one comment-only review; by hand it waits for approval, `--auto` posts. |
 | [`rsync-pull`](skills/workflow/rsync-pull/) | Pull a whole directory from an SSH host into ~/Downloads with rsync, the password typed in a Terminal window. |
 
+### Games — `skills/games/`
+
+| Skill | What it does |
+| --- | --- |
+| [`village-builder-game`](skills/games/village-builder-game/) | Cozy village / settlement builder in three.js: frame first, structures fitted to slopes, bridges and gate jambs in one local frame, ground surfaces with physical reasons, sound cue families, a sourced economy sheet, and a slice plan with a gate per slice; routes camera, placement, build, HUD and checks to the 3D skills. |
+
 ### Diagrams — `skills/diagrams/`
 
 | Skill | What it does |
@@ -75,6 +85,12 @@ in a world or made interactive. `process-sim-3d` builds process scenes from an
 engineer's deck or sheet and borrows from all of them — GLBs through
 `threejs-glb-viewer`, the look from `threejs-realism`, tour shots from
 `r3f-hero-camera`. Each also stands alone.
+
+`village-builder-game` sits on top of the 3D set for games: it owns structures,
+ground, sound and the economy, and hands placement to `guided-placement`, the
+build to `reversible-build-reveal`, the HUD to `glass-over-webgl` and the done
+gate to `scene-self-test`. Those three new skills don't have their pasar malam
+GIF yet.
 
 ### 3D skills at a pasar malam
 
