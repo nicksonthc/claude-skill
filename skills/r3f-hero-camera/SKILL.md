@@ -20,6 +20,8 @@ drei). Copy-paste building blocks live in [REFERENCE.md](REFERENCE.md).
 - `r3f-scene-world` — the world these shots frame: authoring frame, batched
   geometry, placements, and the one case that wants a path instead of poses (a
   continuous scripted walk).
+- `mobile-ux-redesign` — frames these shots clear of a HUD: a desk's side rail,
+  or a phone's bottom sheet (§7 there).
 
 ## The shot vocabulary
 

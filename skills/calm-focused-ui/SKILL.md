@@ -98,6 +98,7 @@ Apple's 44 **pt** and WCAG's CSS **px** are different units — use the px numbe
 
 `ui-motion-system` (motion vocabulary, skeleton shimmer, arrivals) · `focused-task-flow` (bench / kiosk
 one-task screens built on these tokens) · `console-app-shell` (sidebar, roles, settings) ·
-`keyboard-first-hotkeys` (focus chain, shortcuts) · `frontend-design` (brand direction on top).
+`keyboard-first-hotkeys` (focus chain, shortcuts) · `frontend-design` (brand direction on top) ·
+`mobile-ux-redesign` (the phone layer over these desk screens).
 
 Code: [REFERENCE.md](REFERENCE.md). Floors check: [scripts/check-floors.mjs](scripts/check-floors.mjs).
