@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>claude-skill — Showcase studio</title>
+  <style>
+    @font-face{font-family:Space;src:url('./fonts/SpaceGrotesk.ttf')}
+    @font-face{font-family:Plex;src:url('./fonts/IBMPlexMono.ttf')}
+    *{box-sizing:border-box}body{margin:0;background:#20211f;color:#f2efe7;font:15px Space,sans-serif}
+    main{max-width:1440px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    h1{font-size:18px;font-weight:500;margin:0}header span{color:#aaa99f;font:12px Plex,monospace}
+    canvas{width:100%;display:block;aspect-ratio:16/9;background:#f2efe7;border-radius:4px}
+    nav{display:flex;gap:16px;align-items:center;margin-top:18px}button,a{color:inherit;background:none;border:1px solid #55564f;padding:10px 16px;border-radius:4px;cursor:pointer;text-decoration:none;font:13px Plex,monospace}
+    input{flex:1;accent-color:#e76a35}output{font:12px Plex,monospace;min-width:90px}
+    p{font-size:13px;color:#aaa99f;line-height:1.6}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e76a35;outline-offset:4px}
+    @media(max-width:600px){main{padding:12px}header span{display:none}nav{flex-wrap:wrap}input{min-width:50%}}
+  </style>
+</head>
+<body>
+<!-- Design assumptions: a developer browsing a GitHub README; silent-first reading;
+     editorial ivory/charcoal/orange; existing repository demos are the footage.
+     The persistent viewport moves between scenes; no invented outcomes or metrics.
+     1920×1080 master. Motion graphics are 30 fps; source demos keep their original cadence.
+     Build preview media first with npm run stills, then serve the repository root. -->
+<main>
+  <header><h1>claude-skill / showcase studio</h1><span>32 seconds · editable timeline · repository demos</span></header>
+  <canvas id="film" width="1920" height="1080" aria-label="Animated showcase of the claude-skill library"></canvas>
+  <nav aria-label="Preview controls"><button id="play" type="button">Play</button><input id="seek" aria-label="Timeline" type="range" min="0" max="32" step="0.01" value="0"><output id="time">0.0 / 32.0</output><a href="../assets/showcase.mp4">Open MP4 ↗</a></nav>
+  <p>Illustrated examples from the bundled skill demos. Preview playback is silent; the exported MP4 includes an original instrumental bed and transition sounds. Space: play/pause. Arrow keys: seek. The film remains readable without audio.</p>
+</main>
+<script>
+const canvas=document.querySelector('#film'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,DURATION=32;
+const C={paper:'#f2efe7',ink:'#252722',muted:'#797b70',line:'#d6d7cc',orange:'#df5d32',olive:'#616c4e',white:'#fffdf7'};
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-clamp(x),4);
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+const mix=(a,b,t)=>a+(b-a)*t;
+const sources=['world','reveal','glass','calm','pipeline','placement'];
+const media={};let pendingError=null;
+const loaded=Promise.all(sources.map(name=>new Promise((resolve,reject)=>{
+  const v=document.createElement('video');v.src=`.cache/${name}.mp4`;v.preload='auto';v.muted=true;v.playsInline=true;
+  v.onloadeddata=()=>resolve();v.onerror=()=>reject(new Error(`Missing ${name}.mp4 — run npm run stills first.`));media[name]=v;
+}))).catch(e=>{pendingError=e;throw e});
+loaded.catch(()=>{});
+function font(size,weight=500,mono=false){ctx.font=`${weight} ${size}px ${mono?'Plex':'Space'}`}
+function text(s,x,y,size=24,color=C.ink,weight=500,mono=false){ctx.fillStyle=color;font(size,weight,mono);ctx.fillText(s,x,y)}
+function line(x1,y1,x2,y2,color=C.line,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function box(x,y,w,h,fill,r=0,stroke=null){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
+function group(alpha,fn,x=0,y=0){if(alpha<=0)return;ctx.save();ctx.globalAlpha*=alpha;ctx.translate(x,y);fn();ctx.restore()}
+function arrow(x,y,s=22,color=C.ink){line(x,y,x+s,y-s,color,2);line(x+s,y-s,x+s,y-s+s*.7,color,2);line(x+s,y-s,x+s*.3,y-s,color,2)}
+function pill(s,x,y,active=false,size=19){font(size,400,true);const w=ctx.measureText(s).width+32;box(x,y,w,42,active?C.orange:null,21,active?null:C.line);text(s,x+16,y+28,size,active?C.white:C.ink,400,true);return w}
+function caption(s,x,y){text(s,x,y,19,C.muted,400,true)}
+function heading(lines,x,y,size=84){lines.forEach((s,i)=>text(s,x,y+i*size*1.02,size,C.ink,500))}
+function eyebrow(n,s,x=88,y=247){text(n,x,y,19,C.orange,400,true);text(s,x+55,y,19,C.muted,400,true)}
+function footer(){line(88,965,1832,965);text('PATTERNS WORTH KEEPING.',88,1006,17,C.muted,400,true);text('3D / APP UI / DATA / WORKFLOW',680,1006,17,C.muted,400,true)}
+function chrome(){text('claude-skill',88,100,32,C.ink,600);text('NICKSONTHC / PERSONAL SKILL LIBRARY',1274,97,17,C.muted,400,true);line(88,137,1832,137);footer()}
+function clipImage(name,x,y,w,h,sourceTime=0,fit='cover'){
+  const v=media[name];if(v.readyState<2)return;
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  const scale=(fit==='contain'?Math.min:Math.max)(w/v.videoWidth,h/v.videoHeight);
+  const dw=v.videoWidth*scale,dh=v.videoHeight*scale;ctx.drawImage(v,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+}
+function viewport(x,y,w,h,label,draw){
+  ctx.save();ctx.shadowColor='#292c2018';ctx.shadowBlur=40;ctx.shadowOffsetY=20;box(x,y,w,h,C.white,14);ctx.restore();
+  ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.clip();draw(x,y+56,w,h-56);ctx.restore();
+  box(x,y,w,56,C.white,0);line(x,y+56,x+w,y+56);text(label,x+23,y+36,17,C.ink,400,true);arrow(x+w-42,y+33,12,C.muted);
+  ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.strokeStyle=C.line;ctx.stroke();
+}
+function intro(t){
+  const p=ease(t/1.1),out=smooth((t-3.4)/.6);
+  group(1-out,()=>{
+    eyebrow('↗','REUSABLE BY DESIGN',88,254);
+    heading(['Good work.','Made repeatable.'],88,386,104);
+    text('A personal library of practical skills',92,659,29,C.muted);
+    text('for Claude Code.',92,700,29,C.muted);
+    pill('34 skills',92,767,true);pill('7 collections',282,767);
+  },0,(1-p)*38);
+  const x=mix(1080,766,out),y=mix(290,213,out),w=mix(700,1066,out),h=mix(450,666,out);
+  group(p,()=>{
+    group(1-out,()=>{
+      ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(-.055);box(-w/2-26,-h/2+8,w,h,C.orange,14);ctx.restore();
+    });
+    viewport(x,y,w,h,'skills/3d/r3f-scene-world', (a,b,c,d)=>clipImage('world',a,b,c,d));
+    group(1-out,()=>{pill('SKILL.md',1145,858);caption('Real methods. Visible examples.',1410,887)});
+  });
+}
+function worlds(t){
+  const age=t-4,enter=ease(age/.6),exit=smooth((t-9.5)/.5);
+  group((1-exit)*enter,()=>{
+    eyebrow('01','BUILD THE WORLD');heading(['Make scenes','feel alive.'],88,368,86);
+    text('Camera. Interaction. Placement.',92,601,28,C.muted);
+    text('Skills that work together.',92,644,28,C.muted);
+    caption('r3f-scene-world',92,762);caption('r3f-hero-camera',92,801);caption('guided-placement',92,840);
+  },-(1-enter)*20,0);
+  const change=smooth((age-2.7)/.45);
+  viewport(766,213,1066,666,change>.5?'skills/3d/guided-placement':'skills/3d/r3f-scene-world',(x,y,w,h)=>{
+    clipImage('world',x,y,w,h);group(change,()=>clipImage('placement',x,y,w,h));
+  });
+  caption('PASAR MALAM / BUNDLED DEMO',789,925);
+}
+function reveal(t){
+  const age=t-10,enter=ease(age/.6),exit=smooth((t-15.5)/.5);
+  group(enter*(1-exit),()=>{
+    eyebrow('02','CONTROL THE BUILD');heading(['Build it.','Rewind it.'],88,368,94);
+    text('One clock. Both directions.',92,606,28,C.muted);
+    text('The same model at the finish.',92,650,28,C.muted);
+    caption('reversible-build-reveal',92,785);
+    caption('seek · play · reverse',92,840);
+  });
+  viewport(766,213,1066,666,'skills/3d/reversible-build-reveal',(x,y,w,h)=>clipImage('reveal',x,y,w,h));
+  caption('PASAR MALAM / BUNDLED DEMO',789,925);
+}
+function interfaces(t){
+  const age=t-16,enter=ease(age/.6),exit=smooth((t-22.5)/.5),change=smooth((age-3.0)/.5);
+  group(enter*(1-exit),()=>{
+    eyebrow('03','KEEP THE UI CLEAR');heading(['Less friction.','More focus.'],88,368,87);
+    text('Calm work surfaces.',92,601,28,C.muted);
+    text('Readable layers over live 3D.',92,644,28,C.muted);
+    caption('calm-focused-ui',92,762);caption('glass-over-webgl',92,801);caption('mobile-ux-redesign',92,840);
+  });
+  viewport(766,213,1066,666,change>.5?'skills/3d/glass-over-webgl':'skills/app-ui/calm-focused-ui',(x,y,w,h)=>{
+    box(x,y,w,h,'#f5f7f9');clipImage('calm',x,y,w,h,0,'contain');group(change,()=>clipImage('glass',x,y,w,h));
+  });
+  caption(change>.5?'GLASS OVER WEBGL / BUNDLED DEMO':'CALM FOCUSED UI / BUNDLED DEMO',789,925);
+}
+function pipeline(t){
+  const age=t-23,enter=ease(age/.6),exit=smooth((t-27.5)/.5);
+  group(enter*(1-exit),()=>{
+    eyebrow('04','KEEP PEOPLE IN THE LOOP');heading(['Routines run.','Humans decide.'],88,368,77);
+    text('Audit → build → evaluate → revise.',92,601,27,C.muted);
+    text('Approve the work. Review the merge.',92,644,27,C.muted);
+    pill('human approval',92,755,true);caption('agent-pipeline',92,852);
+  });
+  viewport(766,213,1066,666,'skills/agent-pipeline',(x,y,w,h)=>{box(x,y,w,h,'#f5f7f9');clipImage('pipeline',x,y,w,h,0,'contain')});
+  caption('WORKFLOW EXAMPLE / HUMAN APPROVAL GATES',789,925);
+}
+function outro(t){
+  const age=t-28,p=ease(age/.9);
+  // The persistent demo viewport becomes the install command surface.
+  const x=mix(766,88,p),y=mix(213,679,p),w=mix(1066,1744,p),h=mix(666,138,p);
+  group(1-p,()=>viewport(x,y,w,h,'skills/agent-pipeline',(a,b,c,d)=>clipImage('pipeline',a,b,c,d)));
+  group(p,()=>{
+    eyebrow('↗','PICK ONE. BUILD SOMETHING.',88,247);
+    heading(['Keep the method.','Make it yours.'],88,390,108);
+    box(x,y,w,h,C.ink,12);text('$',x+36,y+83,33,C.orange,400,true);
+    text('npx skills add nicksonthc/claude-skill',x+87,y+83,33,C.white,400,true);arrow(x+w-65,y+83,27,C.orange);
+    caption('github.com/nicksonthc/claude-skill',92,877);
+    text('34',1490,402,137,C.orange,500);text('SKILLS',1499,455,21,C.muted,400,true);
+    caption('3D · UI · DATA',1393,553);caption('WORKFLOW · GAMES · DIAGRAMS',1253,588);
+  });
+}
+const schedules={
+  world:t=>Math.max(0,Math.min(5.8,t<4?t*.38:t-4)),
+  placement:t=>Math.max(0,Math.min(5.9,(t-7)*1.65)),
+  reveal:t=>Math.max(0,Math.min(5.9,t-10)),
+  calm:t=>Math.max(0,Math.min(26.9,8+(t-16)*2.3)),
+  glass:t=>Math.max(0,Math.min(5.9,(t-19)*1.5)),
+  pipeline:t=>Math.max(0,Math.min(15.3,(t-23)*3.05))
+};
+async function seekVideo(v,time){
+  time=Math.min(time,v.duration-.04);if(Math.abs(v.currentTime-time)<.001)return;
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Video seek timed out')),10000);v.onseeked=()=>{clearTimeout(timer);resolve()};v.currentTime=time});
+}
+window.renderFrame=async function(t){
+  await loaded;await document.fonts.ready;t=Math.max(0,Math.min(DURATION,t));
+  const active=t<4?['world']:t<10?['world','placement']:t<16?['reveal']:t<23?['calm','glass']:['pipeline'];
+  await Promise.all(active.map(name=>seekVideo(media[name],schedules[name](t))));
+  ctx.clearRect(0,0,W,H);box(0,0,W,H,C.paper);
+  // A quiet baseline grid keeps the editorial surfaces tied together.
+  for(let i=0;i<20;i++)for(let j=0;j<11;j++){box(88+i*92,166+j*72,1.5,1.5,'#cccec163')}
+  chrome();
+  if(t<4)intro(t);else if(t<10)worlds(t);else if(t<16)reveal(t);else if(t<23)interfaces(t);else if(t<28)pipeline(t);else outro(t);
+  window.__ready=true;
+};
+let playing=false,current=Number(localStorage.getItem('claude-skill-showcase-time')||0),last=0,busy=false;
+const seek=document.querySelector('#seek'),button=document.querySelector('#play'),time=document.querySelector('#time');
+async function update(t){current=t;await window.renderFrame(t);seek.value=t;time.value=`${t.toFixed(1)} / 32.0`;localStorage.setItem('claude-skill-showcase-time',t)}
+function toggle(){playing=!playing;button.textContent=playing?'Pause':'Play';last=performance.now();if(current>=32)current=0}
+button.onclick=toggle;seek.oninput=()=>{playing=false;button.textContent='Play';update(Number(seek.value))};
+window.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();update(Math.max(0,Math.min(32,current+(e.code==='ArrowRight'?1:-1))))}};
+async function tick(now){if(playing&&!busy&&window.__recording!==true){busy=true;const delta=(now-last)/1000;last=now;try{await update(Math.min(32,current+delta));if(current>=32){playing=false;button.textContent='Play'}}finally{busy=false}}requestAnimationFrame(tick)}
+document.fonts.load('500 32px Space');document.fonts.load('400 20px Plex');
+if(!new URLSearchParams(location.search).has('render')){
+  update(Math.min(32,current)).catch(e=>{text('Run npm run stills to prepare the preview.',88,420,48);console.error(e)});requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

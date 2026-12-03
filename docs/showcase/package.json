@@ -1,0 +1,12 @@
+{
+  "name": "claude-skill-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
