@@ -23,6 +23,6 @@ Build animation for three.js / React Three Fiber, driven by one normalized 0…1
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@reversible-build-reveal        # or ./link.sh reversible-build-reveal from a clone
+npx skills add nicksonthc/skills --skill reversible-build-reveal        # or ./link.sh reversible-build-reveal from a clone
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/reversible-build-reveal`.

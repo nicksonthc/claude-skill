@@ -38,5 +38,5 @@ Distilled — paraphrased, nothing copied — from Apple's Human Interface Guide
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@calm-focused-ui        # or, in a clone of this repo: ./link.sh calm-focused-ui
+npx skills add nicksonthc/skills --skill calm-focused-ui        # or, in a clone of this repo: ./link.sh calm-focused-ui
 ```

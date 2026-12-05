@@ -26,6 +26,6 @@ Turns an engineer's deck (PPT), spreadsheet (Excel) or text description into a b
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@process-sim-3d        # or, in a clone of this repo: ./link.sh process-sim-3d
+npx skills add nicksonthc/skills --skill process-sim-3d        # or, in a clone of this repo: ./link.sh process-sim-3d
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/process-sim-3d`.

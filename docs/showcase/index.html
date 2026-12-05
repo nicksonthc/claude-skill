@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>claude-skill — Showcase studio</title>
+  <title>skills — Showcase studio</title>
   <style>
     @font-face{font-family:Space;src:url('./fonts/SpaceGrotesk.ttf')}
     @font-face{font-family:Plex;src:url('./fonts/IBMPlexMono.ttf')}
@@ -24,8 +24,8 @@
      1920×1080 master. Motion graphics are 30 fps; source demos keep their original cadence.
      Build preview media first with npm run stills, then serve the repository root. -->
 <main>
-  <header><h1>claude-skill / showcase studio</h1><span>32 seconds · editable timeline · repository demos</span></header>
-  <canvas id="film" width="1920" height="1080" aria-label="Animated showcase of the claude-skill library"></canvas>
+  <header><h1>skills / showcase studio</h1><span>32 seconds · editable timeline · repository demos</span></header>
+  <canvas id="film" width="1920" height="1080" aria-label="Animated showcase of the skills library"></canvas>
   <nav aria-label="Preview controls"><button id="play" type="button">Play</button><input id="seek" aria-label="Timeline" type="range" min="0" max="32" step="0.01" value="0"><output id="time">0.0 / 32.0</output><a href="../assets/showcase.mp4">Open MP4 ↗</a></nav>
   <p>Illustrated examples from the bundled skill demos. Preview playback is silent; the exported MP4 includes an original instrumental bed and transition sounds. Space: play/pause. Arrow keys: seek. The film remains readable without audio.</p>
 </main>
@@ -55,7 +55,7 @@ function caption(s,x,y){text(s,x,y,19,C.muted,400,true)}
 function heading(lines,x,y,size=84){lines.forEach((s,i)=>text(s,x,y+i*size*1.02,size,C.ink,500))}
 function eyebrow(n,s,x=88,y=247){text(n,x,y,19,C.orange,400,true);text(s,x+55,y,19,C.muted,400,true)}
 function footer(){line(88,965,1832,965);text('PATTERNS WORTH KEEPING.',88,1006,17,C.muted,400,true);text('3D / APP UI / DATA / WORKFLOW',680,1006,17,C.muted,400,true)}
-function chrome(){text('claude-skill',88,100,32,C.ink,600);text('NICKSONTHC / PERSONAL SKILL LIBRARY',1274,97,17,C.muted,400,true);line(88,137,1832,137);footer()}
+function chrome(){text('skills',88,100,32,C.ink,600);text('NICKSONTHC / PERSONAL SKILL LIBRARY',1274,97,17,C.muted,400,true);line(88,137,1832,137);footer()}
 function clipImage(name,x,y,w,h,sourceTime=0,fit='cover'){
   const v=media[name];if(v.readyState<2)return;
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
@@ -145,8 +145,8 @@ function outro(t){
     eyebrow('↗','PICK ONE. BUILD SOMETHING.',88,247);
     heading(['Keep the method.','Make it yours.'],88,390,108);
     box(x,y,w,h,C.ink,12);text('$',x+36,y+83,33,C.orange,400,true);
-    text('npx skills add nicksonthc/claude-skill',x+87,y+83,33,C.white,400,true);arrow(x+w-65,y+83,27,C.orange);
-    caption('github.com/nicksonthc/claude-skill',92,877);
+    text('npx skills add nicksonthc/skills',x+87,y+83,33,C.white,400,true);arrow(x+w-65,y+83,27,C.orange);
+    caption('github.com/nicksonthc/skills',92,877);
     text('34',1490,402,137,C.orange,500);text('SKILLS',1499,455,21,C.muted,400,true);
     caption('3D · UI · DATA',1393,553);caption('WORKFLOW · GAMES · DIAGRAMS',1253,588);
   });
@@ -174,9 +174,9 @@ window.renderFrame=async function(t){
   if(t<4)intro(t);else if(t<10)worlds(t);else if(t<16)reveal(t);else if(t<23)interfaces(t);else if(t<28)pipeline(t);else outro(t);
   window.__ready=true;
 };
-let playing=false,current=Number(localStorage.getItem('claude-skill-showcase-time')||0),last=0,busy=false;
+let playing=false,current=Number(localStorage.getItem('skills-showcase-time')||0),last=0,busy=false;
 const seek=document.querySelector('#seek'),button=document.querySelector('#play'),time=document.querySelector('#time');
-async function update(t){current=t;await window.renderFrame(t);seek.value=t;time.value=`${t.toFixed(1)} / 32.0`;localStorage.setItem('claude-skill-showcase-time',t)}
+async function update(t){current=t;await window.renderFrame(t);seek.value=t;time.value=`${t.toFixed(1)} / 32.0`;localStorage.setItem('skills-showcase-time',t)}
 function toggle(){playing=!playing;button.textContent=playing?'Pause':'Play';last=performance.now();if(current>=32)current=0}
 button.onclick=toggle;seek.oninput=()=>{playing=false;button.textContent='Play';update(Number(seek.value))};
 window.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();update(Math.max(0,Math.min(32,current+(e.code==='ArrowRight'?1:-1))))}};

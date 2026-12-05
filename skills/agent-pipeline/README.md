@@ -31,5 +31,5 @@ merging); the routines do the rest, and every GitHub write goes through one gate
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@agent-pipeline        # or, in a clone of this repo: ./link.sh agent-pipeline
+npx skills add nicksonthc/skills --skill agent-pipeline        # or, in a clone of this repo: ./link.sh agent-pipeline
 ```

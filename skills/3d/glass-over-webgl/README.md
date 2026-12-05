@@ -24,6 +24,6 @@ HTML glass over a live 3D canvas: toolbars, captions, bottom sheets and an inspe
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@glass-over-webgl        # or ./link.sh glass-over-webgl
+npx skills add nicksonthc/skills --skill glass-over-webgl        # or ./link.sh glass-over-webgl
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/glass-over-webgl`.

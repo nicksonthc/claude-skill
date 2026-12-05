@@ -1,11 +1,11 @@
-# claude-skill
+# skills
 
 **Practical skills for 3D worlds, focused interfaces, and agent workflows.**
 
 A personal library of reusable Claude Code instructions, reference implementations,
 scripts, and checks. Built from real work, kept in git, and designed to compose.
 
-[![Watch the claude-skill showcase: 3D worlds, reversible builds, focused interfaces, and human-reviewed agent workflows](docs/assets/showcase.gif)](docs/assets/showcase.mp4)
+[![Watch the skills showcase: 3D worlds, reversible builds, focused interfaces, and human-reviewed agent workflows](docs/assets/showcase.gif)](docs/assets/showcase.mp4)
 
 **[Watch the showcase ↗](docs/assets/showcase.mp4)** · 32 seconds · sound on or off
 
@@ -20,13 +20,13 @@ scripts, and checks. Built from real work, kept in git, and designed to compose.
 Choose skills interactively with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add nicksonthc/claude-skill
+npx skills add nicksonthc/skills
 ```
 
 Or install one skill for Claude Code, globally:
 
 ```bash
-npx skills add nicksonthc/claude-skill --skill reversible-build-reveal -a claude-code -g
+npx skills add nicksonthc/skills --skill reversible-build-reveal -a claude-code -g
 ```
 
 Invoke it directly, or describe a task that matches its purpose:
@@ -146,8 +146,8 @@ For a live, editable installation, clone the repo and link skills into Claude
 Code's personal skills directory:
 
 ```bash
-git clone git@github.com:nicksonthc/claude-skill.git
-cd claude-skill
+git clone git@github.com:nicksonthc/skills.git
+cd skills
 ./link.sh                          # link every skill
 ./link.sh r3f-hero-camera           # or only named skills
 ./link.sh --check                  # report broken links into this clone

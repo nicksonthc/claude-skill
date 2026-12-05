@@ -23,6 +23,6 @@ AAA hover/select feedback for objects in a React Three Fiber scene: one design-t
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@interactive-3d-object        # or, in a clone of this repo: ./link.sh interactive-3d-object
+npx skills add nicksonthc/skills --skill interactive-3d-object        # or, in a clone of this repo: ./link.sh interactive-3d-object
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/interactive-3d-object`.

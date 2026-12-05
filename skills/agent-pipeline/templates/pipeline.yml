@@ -53,15 +53,15 @@ evaluate:              # which PRs pr-evaluator judges
   opt_in_label: agent-review   # an approver adds it to have any other PR evaluated
 
 rnd:                   # pipeline-rnd: where its generic changes go, and what it may touch here
-  upstream: owner/claude-skill        # the repo holding this skill
+  upstream: owner/skills        # the repo holding this skill
   upstream_branch: main
   upstream_path: skills/agent-pipeline
   backlog: docs/agent-pipeline.md     # its "R&D backlog" section: - [ ] items in priority order
   paths: [".claude/routines/pipeline.yml", ".claude/routines/local/**", "docs/agent-pipeline.md"]
   checks:                             # run from this repo's checkout; the upstream clone sits beside it
     - "python3 -m pip install -q pyyaml pytest"
-    - "python3 -m pytest -q ../claude-skill/skills/agent-pipeline/tests"
-    - "python3 ../claude-skill/skills/agent-pipeline/check.py ."
+    - "python3 -m pytest -q ../skills/skills/agent-pipeline/tests"
+    - "python3 ../skills/skills/agent-pipeline/check.py ."
   max_commits: 7                      # per rolling PR
 
 risk:
@@ -139,7 +139,7 @@ routines:
     status: planned
     cron: "30 5 * * 1-5"               # weekdays, after the evaluator's midday slot
     model: claude-opus-5-5
-    sources: [owner/name, owner/claude-skill]   # a multi-repo session: no repo hooks load
+    sources: [owner/name, owner/skills]   # a multi-repo session: no repo hooks load
     attribution: [{head: "rnd/*", base: main}]
 
 removed: []            # retired routines: keep key, id, removed date, reason and attribution so the scorecard still scores their PRs

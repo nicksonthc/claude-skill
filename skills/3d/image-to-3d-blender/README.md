@@ -24,6 +24,6 @@ Turns a reference image into a GLB with headless Blender, plus a transparent pre
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@image-to-3d-blender        # or, in a clone of this repo: ./link.sh image-to-3d-blender
+npx skills add nicksonthc/skills --skill image-to-3d-blender        # or, in a clone of this repo: ./link.sh image-to-3d-blender
 ```
 Claude Code picks it up from the trigger phrases above, or run it directly with `/image-to-3d-blender`.

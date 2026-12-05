@@ -32,5 +32,5 @@ Results go to `self-test.json`, alongside a values sheet where every number has 
 
 ## Install
 ```bash
-npx skills add nicksonthc/claude-skill@scene-self-test        # or ./link.sh scene-self-test from the repo
+npx skills add nicksonthc/skills --skill scene-self-test        # or ./link.sh scene-self-test from the repo
 ```

@@ -190,8 +190,8 @@ def test_a_new_issue_may_carry_a_proposal_label_but_never_the_approval(vendored)
 
 def test_pipeline_rnds_upstream_repo_is_the_one_other_repo_a_routine_may_write(vendored):
     profile = vendored / ".claude/routines/pipeline.yml"
-    profile.write_text(profile.read_text() + "rnd: {upstream: acme/claude-skill}\n")
-    upstream_pr = f"{API} repos/acme/claude-skill/pulls -f head=rnd/pipeline-2026-W46 -f base=main"
+    profile.write_text(profile.read_text() + "rnd: {upstream: acme/skills}\n")
+    upstream_pr = f"{API} repos/acme/skills/pulls -f head=rnd/pipeline-2026-W46 -f base=main"
     assert write_guard(vendored, "Bash", {"command": upstream_pr}) == 0
-    assert write_guard(vendored, "Bash", {"command": f"{API} -X PUT repos/acme/claude-skill/pulls/3/merge"}) == 2
+    assert write_guard(vendored, "Bash", {"command": f"{API} -X PUT repos/acme/skills/pulls/3/merge"}) == 2
     assert write_guard(vendored, "Bash", {"command": f"{API} repos/acme/elsewhere/pulls -f head=x"}) == 2

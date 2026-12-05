@@ -1,6 +1,6 @@
 # Agent pipeline (core)
 
-This folder is vendored from the `agent-pipeline` skill (the claude-skill repo, `skills/agent-pipeline/core`).
+This folder is vendored from the `agent-pipeline` skill (the skills repo, `skills/agent-pipeline/core`).
 Change it upstream, then re-vendor it with the skill ("update the pipeline core"), so every repo runs the same core.
 `VERSION` names the release, and the skill's `CHANGELOG.md` says what changed. While nobody has edited the folder
 locally, `git rev-parse HEAD:.claude/routines/core` equals the upstream folder's tree hash.

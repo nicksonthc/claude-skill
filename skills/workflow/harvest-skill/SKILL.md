@@ -1,6 +1,6 @@
 ---
 name: harvest-skill
-description: Harvest a feature from the current repo into a reusable Claude Code skill, saved to the claude-skill sync repo and symlinked globally so it replicates to any other project. Use when the user says "save this as a skill", "harvest this", "make a skill from this feature", "extract this to a skill", "add this to my skill repo", or wants a good pattern/feature from the codebase made replicable across repos.
+description: Harvest a feature from the current repo into a reusable Claude Code skill, saved to the personal skills sync repo and symlinked globally so it replicates to any other project. Use when the user says "save this as a skill", "harvest this", "make a skill from this feature", "extract this to a skill", "add this to my skill repo", or wants a good pattern/feature from the codebase made replicable across repos.
 ---
 
 # Harvest Skill
@@ -9,10 +9,11 @@ Turn a feature the user likes in the CURRENT repo into a generic, reusable
 skill in the personal skill repo, so triggering that skill in any other repo
 replicates the feature.
 
-**Skill repo:** `~/Projects/claude-skill` (source of truth,
-synced via git; `~/.claude/skills/` holds symlinks into it). If the repo is
-missing on this machine, ask the user for its path or to clone
-`git@github.com:nicksonthc/claude-skill.git` — never create a substitute
+**Skill repo:** the existing local checkout of `nicksonthc/skills` (source
+of truth, synced via git; `~/.claude/skills/` holds symlinks into it). Resolve
+an existing skill symlink to find the checkout; its local folder name may
+differ from the GitHub repo name. If it is missing, ask the user for its path
+or to clone `git@github.com:nicksonthc/skills.git` — never create a substitute
 directory.
 
 ## Workflow
